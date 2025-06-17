@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Guest extends Model
 {
-    protected $table      = 'guest_book';
+    protected $table      = 'guests';
     public    $hidden     = ['id'];
     public    $guarded    = [];
     public    $timestamps = true;

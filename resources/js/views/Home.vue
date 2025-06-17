@@ -83,7 +83,7 @@
                                 <a class="uk-accordion-title" href="#">OVO</a>
                                 <div class="uk-accordion-content">
                                     <img
-                                        src="assets/images/gifts/ovo.jpg"
+                                        src="assets/images/gifts/ovo.png"
                                         class="tw-mx-auto tw-h-auto"
                                         width="400"
                                         alt="OVO QR CODE"
@@ -191,45 +191,39 @@ export default {
     },
 
     mounted() {
+        let prevScrollpos = window.pageYOffset;
 
-         let prevScrollpos = window.pageYOffset;
-
-         window.onscroll = () => {
-             
+        window.addEventListener('scroll', () => {
             const currentScrollPos = window.pageYOffset;
-
-            if (prevScrollpos > currentScrollPos) {
-                document.getElementById("navbar").style.bottom = "0";
-            } else {
-                document.getElementById("navbar").style.bottom = "-78px";
+            const navbar = document.getElementById("navbar");
+            if (navbar) {
+                navbar.style.bottom = prevScrollpos > currentScrollPos ? "0" : "-78px";
             }
             prevScrollpos = currentScrollPos;
-
-            let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight === document.documentElement.offsetHeight;
-
-            if (bottomOfWindow) {
-                this.loadMore();
-            }
-        }
+        });
     },
 
     methods: {
         loadMore($state) {
-            this.busy = true;
-
             axios
                 .get("comments?page=" + this.page)
                 .then(({ data }) => {
-                    const listComments =  data.data;
+                    const listComments = data.data;
                     if (listComments.length) {
                         this.page += 1;
                         this.comments.push(...listComments);
-                        $state.loaded();
+                        $state.loaded(); // ✅ beri tahu InfiniteLoading bahwa data sudah dimuat
                     } else {
-                        $state.complete();
+                        $state.complete(); // ✅ beri tahu tidak ada data lagi
                     }
                 })
-                .catch((err) => console.log(err));
+                .catch((err) => {
+                    console.log(err);
+                    $state.complete(); // ❗ tetap panggil ini agar loading berhenti meskipun error
+                })
+                .finally(() => {
+                    this.busy = false;
+                });
         },
         addComment(comment) {
             this.comments.unshift(comment);

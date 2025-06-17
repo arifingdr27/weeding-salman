@@ -19,17 +19,21 @@
                 <div class="lg:tw-w-4/5 lg:tw-mx-auto">
                     <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 sm:tw-gap-4 md:tw-gap-2 lg:tw-gap-6 tw-mx-auto">
                         <div class="tw-text-center">
-                            <div class="pl tw-mx-auto"></div>
-                            <h2 class="tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl">Falah Fadlillah, S.Ds.</h2>
-                            <!-- <a href="" class="">@salmanagustian</a>  -->
+                            <div class="tw-mx-auto">
+                                <img src="assets/images/gallery/p01.jpg" alt="Menempelai Pria" class="tw-w-full tw-h-full tw-object-cover">
+                            </div>
+                            <h2 class="tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl">Nur Arifin, S.Kom</h2>
+                            <!-- <a href="" class="">@Khoirunnisaagustian</a>  -->
                             <p class="tw-text-sm lg:tw-font-semibold tw-font-normal tw-mb-10">
                                 Putra dari Bpk Candra Utama, S.H. <br>& Ibu Dra. Letfi Latifah
                             </p>
                         </div>
                         <div class="tw-text-center">
-                            <div class="pw tw-mx-auto"></div>
-                            <h2 class="tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl">Lita Luthfiyyani, S.H.</h2>
-                            <!-- <a href="" class="">@zakhansa</a> -->
+                            <div class="tw-mx-auto">
+                                <img src="assets/images/gallery/p02.jpg" alt="Menempelai Wanita" class="tw-w-full tw-h-full tw-object-cover">
+                            </div>
+                            <h2 class="tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl">Khoirunnisa MJ, S.M</h2>
+                            <!-- <a href="" class="">@zaArifin</a> -->
                             <p class="tw-text-sm lg:tw-font-semibold tw-font-normal tw-mb-12 sm:tw-mb-20">
                                 Putri dari Bpk Adjat Sudradjat, S.Hut. <br>& Ibu Iin Irnayati
                             </p>
