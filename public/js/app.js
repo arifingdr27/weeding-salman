@@ -1918,17 +1918,30 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
     return {
-      isMute: false
+      isMute: true // Default: mute
     };
   },
   methods: {
     unMuteAudio: function unMuteAudio() {
-      this.isMute = true;
-      document.getElementById('audio').pause();
+      var audio = document.getElementById('audio');
+      if (audio) {
+        audio.muted = true; // mute audio
+        audio.pause();
+        this.isMute = true;
+      }
     },
     muteAudio: function muteAudio() {
-      this.isMute = false;
-      document.getElementById('audio').play();
+      var _this = this;
+      var audio = document.getElementById('audio');
+      if (audio) {
+        audio.muted = false;
+        audio.play().then(function () {
+          _this.isMute = false;
+        })["catch"](function (err) {
+          console.warn("Audio play blocked. iOS mungkin butuh interaksi user:", err);
+          alert("Ketuk sekali lagi untuk memulai musik 😊");
+        });
+      }
     }
   }
 });
@@ -2295,10 +2308,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110":
-/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110 ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110&scoped=true":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110&scoped=true ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -2318,13 +2331,12 @@ var staticRenderFns = [function () {
   return _c("div", [_c("audio", {
     attrs: {
       id: "audio",
-      muted: "",
-      autoplay: "",
       loop: ""
     }
   }, [_c("source", {
     attrs: {
-      src: "assets/music/music.mp3"
+      src: "assets/music/music.mp3",
+      type: "audio/mpeg"
     }
   })])]);
 }];
@@ -3386,7 +3398,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_laravel_mix_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.music-box[data-v-3e7718b4] {\n        position: fixed;\n        width: 37px;\n        height: 160px;\n        z-index: 9;\n        bottom: 81px;\n        right: 10px;\n}\n.music-box .music-holder[data-v-3e7718b4] {\n        width: 100%;\n        height: 100%;\n        position: absolute;\n        right: 0;\n        bottom: -30px;\n        visibility: hidden;\n        opacity: 0;\n        transition: all 0.5s ease-out;\n}\n.music-box button[data-v-3e7718b4] {\n        background: #FBFBFB;\n        box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);\n        width: 37px;\n        height: 37px;\n        font-size: 18px;\n        font-size: 1rem;\n        outline: 0;\n        padding: 0;\n        margin: 0;\n        position: absolute;\n        right: 0;\n        bottom: 20px;\n        border-radius: 50%;\n        border: 0px;\n}\n.music-box button i[data-v-3e7718b4] {\n        font-size: 20px;\n}\n.music-box .toggle-music-box[data-v-3e7718b4] {\n        top: -50px;\n        visibility: visible;\n        opacity: 1;\n}\n.music[data-v-3e7718b4] {\n        padding: 0;\n        background: none !important;\n        position: relative;\n        top: 103px;\n        right: 180px;\n}\n.music[data-v-3e7718b4]:focus {\n        outline: none;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.music-box[data-v-3e7718b4] {\n    position: fixed;\n    width: 37px;\n    height: 160px;\n    z-index: 9;\n    bottom: 81px;\n    right: 10px;\n}\n.music-box button[data-v-3e7718b4] {\n    background: #FBFBFB;\n    box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);\n    width: 37px;\n    height: 37px;\n    font-size: 18px;\n    outline: 0;\n    padding: 0;\n    margin: 0;\n    position: absolute;\n    right: 0;\n    bottom: 20px;\n    border-radius: 50%;\n    border: 0;\n}\n.music[data-v-3e7718b4] {\n    background: none !important;\n    position: relative;\n    top: 103px;\n    right: 180px;\n}\n.music[data-v-3e7718b4]:focus {\n    outline: none;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -19897,7 +19909,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _Audio_vue_vue_type_template_id_11efc110__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Audio.vue?vue&type=template&id=11efc110 */ "./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110");
+/* harmony import */ var _Audio_vue_vue_type_template_id_11efc110_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Audio.vue?vue&type=template&id=11efc110&scoped=true */ "./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110&scoped=true");
 /* harmony import */ var _Audio_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Audio.vue?vue&type=script&lang=js */ "./resources/js/views/addon/Audio.vue?vue&type=script&lang=js");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
@@ -19909,11 +19921,11 @@ __webpack_require__.r(__webpack_exports__);
 ;
 var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
   _Audio_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Audio_vue_vue_type_template_id_11efc110__WEBPACK_IMPORTED_MODULE_0__.render,
-  _Audio_vue_vue_type_template_id_11efc110__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  _Audio_vue_vue_type_template_id_11efc110_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render,
+  _Audio_vue_vue_type_template_id_11efc110_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
   false,
   null,
-  null,
+  "11efc110",
   null
   
 )
@@ -19942,19 +19954,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110":
-/*!**************************************************************************!*\
-  !*** ./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110 ***!
-  \**************************************************************************/
+/***/ "./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110&scoped=true":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110&scoped=true ***!
+  \**************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Audio_vue_vue_type_template_id_11efc110__WEBPACK_IMPORTED_MODULE_0__.render),
-/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Audio_vue_vue_type_template_id_11efc110__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Audio_vue_vue_type_template_id_11efc110_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Audio_vue_vue_type_template_id_11efc110_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Audio_vue_vue_type_template_id_11efc110__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Audio.vue?vue&type=template&id=11efc110 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Audio_vue_vue_type_template_id_11efc110_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Audio.vue?vue&type=template&id=11efc110&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/addon/Audio.vue?vue&type=template&id=11efc110&scoped=true");
 
 
 /***/ }),
