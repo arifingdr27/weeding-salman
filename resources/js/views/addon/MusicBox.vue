@@ -21,14 +21,28 @@
                 isMute: false
             }
         },
+        mounted() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            if (isIOS) {
+                console.log("User iOS - tidak bisa autoplay audio dengan suara");
+                // tampilkan tombol manual play
+            }
+        },
         methods: {
             unMuteAudio() {
                 this.isMute = true;
                 document.getElementById('audio').pause();
             },
             muteAudio() {
+                // this.isMute = false;
+                // document.getElementById('audio').play();
+
                 this.isMute = false;
-                document.getElementById('audio').play();
+                const audio = document.getElementById('audio');
+                audio.muted = false; // penting!
+                audio.play().catch((err) => {
+                    console.log("Audio play failed:", err);
+                });
             }
         },
     }
