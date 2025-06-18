@@ -1918,8 +1918,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
     return {
-      isMute: true // Default: mute
+      isMute: false // Default: mute
     };
+  },
+  mounted: function mounted() {
+    var _this = this;
+    var audio = document.getElementById('audio');
+    if (audio) {
+      document.body.addEventListener('click', function () {
+        if (_this.isMute === false && audio.paused) {
+          audio.muted = false;
+          audio.play()["catch"](function () {
+            console.warn("Play gagal, user perlu klik lagi.");
+          });
+        }
+      }, {
+        once: true
+      }); // hanya sekali
+    }
   },
   methods: {
     unMuteAudio: function unMuteAudio() {
@@ -1931,16 +1947,21 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     muteAudio: function muteAudio() {
-      var _this = this;
+      var _this2 = this;
       var audio = document.getElementById('audio');
       if (audio) {
         audio.muted = false;
-        audio.play().then(function () {
-          _this.isMute = false;
-        })["catch"](function (err) {
-          console.warn("Audio play blocked. iOS mungkin butuh interaksi user:", err);
-          alert("Ketuk sekali lagi untuk memulai musik 😊");
-        });
+
+        // Safari hanya mengizinkan play() dipanggil langsung dari event klik
+        var playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(function () {
+            _this2.isMute = false;
+          })["catch"](function (err) {
+            console.warn("Safari iOS menolak audio.play():", err);
+            alert("Safari memblokir audio. Ketuk lagi untuk memulai musik.");
+          });
+        }
       }
     }
   }

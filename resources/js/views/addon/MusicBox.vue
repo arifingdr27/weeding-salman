@@ -22,31 +22,50 @@
 export default {
     data() {
         return {
-        isMute: true, // Default: mute
+            isMute: false, // Default: mute
         };
+    },
+    mounted() {
+        const audio = document.getElementById('audio');
+        if (audio) {
+            document.body.addEventListener('click', () => {
+            if (this.isMute === false && audio.paused) {
+                audio.muted = false;
+                audio.play().catch(() => {
+                console.warn("Play gagal, user perlu klik lagi.");
+                });
+            }
+            }, { once: true }); // hanya sekali
+        }
     },
     methods: {
         unMuteAudio() {
-        const audio = document.getElementById('audio');
-        if (audio) {
-            audio.muted = true; // mute audio
-            audio.pause();
-            this.isMute = true;
-        }
+            const audio = document.getElementById('audio');
+            if (audio) {
+                audio.muted = true; // mute audio
+                audio.pause();
+                this.isMute = true;
+            }
         },
         muteAudio() {
         const audio = document.getElementById('audio');
-        if (audio) {
-            audio.muted = false;
-            audio.play()
-            .then(() => {
-                this.isMute = false;
-            })
-            .catch((err) => {
-                console.warn("Audio play blocked. iOS mungkin butuh interaksi user:", err);
-                alert("Ketuk sekali lagi untuk memulai musik 😊");
-            });
-        }
+            if (audio) {
+                audio.muted = false;
+
+                // Safari hanya mengizinkan play() dipanggil langsung dari event klik
+                const playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                    this.isMute = false;
+                    })
+                    .catch((err) => {
+                    console.warn("Safari iOS menolak audio.play():", err);
+                    alert("Safari memblokir audio. Ketuk lagi untuk memulai musik.");
+                    });
+                }
+            }
         }
     },
 };
