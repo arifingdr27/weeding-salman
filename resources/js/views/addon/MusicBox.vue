@@ -1,116 +1,91 @@
 <template>
     <div>
         <div class="music-box">
-            <button class="music-box-toggle-btn"></button>
-            <button class="music" id="unmute-sound" @click="unMuteAudio" v-show="!isMute">
-                <span class="uk-icon uk-icon-image"
-                    style="background-image: url('assets/images/unmute.png'); margin-top: -5px;"></span>
-            </button>
-            <button class="music" id="mute-sound" @click="muteAudio" v-show="isMute">
-                <span class="uk-icon uk-icon-image"
-                    style="background-image: url('assets/images/mute.png'); margin-top: -5px;"></span>
-            </button>
+        <button class="music-box-toggle-btn"></button>
+
+        <!-- Tombol "unmute" akan muncul saat audio sedang menyala -->
+        <button class="music" id="unmute-sound" @click="unMuteAudio" v-show="!isMute">
+            <span class="uk-icon uk-icon-image"
+            style="background-image: url('assets/images/unmute.png'); margin-top: -5px;"></span>
+        </button>
+
+        <!-- Tombol "mute" akan muncul saat audio sedang diam -->
+        <button class="music" id="mute-sound" @click="muteAudio" v-show="isMute">
+            <span class="uk-icon uk-icon-image"
+            style="background-image: url('assets/images/mute.png'); margin-top: -5px;"></span>
+        </button>
         </div>
     </div>
 </template>
 
 <script>
-    export default {
-        data() {
-            return {
-                isMute: false
-            }
+export default {
+    data() {
+        return {
+        isMute: true, // Default: mute
+        };
+    },
+    methods: {
+        unMuteAudio() {
+        const audio = document.getElementById('audio');
+        if (audio) {
+            audio.muted = true; // mute audio
+            audio.pause();
+            this.isMute = true;
+        }
         },
-        mounted() {
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-            if (isIOS) {
-                console.log("User iOS - tidak bisa autoplay audio dengan suara");
-                // tampilkan tombol manual play
-            }
-        },
-        methods: {
-            unMuteAudio() {
-                this.isMute = true;
-                document.getElementById('audio').pause();
-            },
-            muteAudio() {
-                // this.isMute = false;
-                // document.getElementById('audio').play();
-
+        muteAudio() {
+        const audio = document.getElementById('audio');
+        if (audio) {
+            audio.muted = false;
+            audio.play()
+            .then(() => {
                 this.isMute = false;
-                const audio = document.getElementById('audio');
-                audio.muted = false; // penting!
-                audio.play().catch((err) => {
-                    console.log("Audio play failed:", err);
-                });
-            }
-        },
-    }
+            })
+            .catch((err) => {
+                console.warn("Audio play blocked. iOS mungkin butuh interaksi user:", err);
+                alert("Ketuk sekali lagi untuk memulai musik 😊");
+            });
+        }
+        }
+    },
+};
 </script>
 
 <style scoped>
 .music-box {
-        position: fixed;
-        width: 37px;
-        height: 160px;
-        z-index: 9;
-        bottom: 81px;
-        right: 10px;
-    }
+    position: fixed;
+    width: 37px;
+    height: 160px;
+    z-index: 9;
+    bottom: 81px;
+    right: 10px;
+}
 
-    .music-box .music-holder {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        right: 0;
-        bottom: -30px;
-        visibility: hidden;
-        opacity: 0;
-        -webkit-transition: all 0.5s ease-out;
-        -o-transition: all 0.5s ease-out;
-        transition: all 0.5s ease-out;
-    }
+.music-box button {
+    background: #FBFBFB;
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
+    width: 37px;
+    height: 37px;
+    font-size: 18px;
+    outline: 0;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+    border-radius: 50%;
+    border: 0;
+}
 
-    .music-box button {
-        background: #FBFBFB;
-        box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
-        width: 37px;
-        height: 37px;
-        font-size: 18px;
-        font-size: 1rem;
-        outline: 0;
-        padding: 0;
-        margin: 0;
-        position: absolute;
-        right: 0;
-        bottom: 20px;
-        -webkit-border-radius: 50%;
-        -moz-border-radius: 50%;
-        -o-border-radius: 50%;
-        -ms-border-radius: 50%;
-        border-radius: 50%;
-        border: 0px;
-    }
+.music {
+    background: none !important;
+    position: relative;
+    top: 103px;
+    right: 180px;
+}
 
-    .music-box button i {
-        font-size: 20px;
-    }
-
-    .music-box .toggle-music-box {
-        top: -50px;
-        visibility: visible;
-        opacity: 1;
-    }
-
-    .music {
-        padding: 0;
-        background: none !important;
-        position: relative;
-        top: 103px;
-        right: 180px;
-    }
-
-    .music:focus {
-        outline: none;
-    }
+.music:focus {
+    outline: none;
+}
 </style>

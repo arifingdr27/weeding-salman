@@ -1,17 +1,14 @@
 <template>
   <div>
-    <audio id="audio" muted autoplay loop>
-        <source src="assets/music/music.mp3">
+    <audio id="audio" loop>
+      <source src="assets/music/music.mp3" type="audio/mpeg" />
     </audio>
   </div>
 </template>
 
 <script>
-export default {
-
-}
+export default {};
 </script>
 
-<style>
-
+<style scoped>
 </style>
