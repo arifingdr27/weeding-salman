@@ -2960,7 +2960,7 @@ var staticRenderFns = [function () {
       color: "#bdaa8b",
       "letter-spacing": "3px"
     }
-  }, [_vm._v("07.11.2021")])])])])]);
+  }, [_vm._v("05.07.2025")])])])])]);
 }];
 render._withStripped = true;
 
@@ -3355,7 +3355,7 @@ var staticRenderFns = [function () {
     staticClass: "tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl"
   }, [_vm._v("Nur Arifin, S.Kom")]), _vm._v(" "), _c("p", {
     staticClass: "tw-text-sm lg:tw-font-semibold tw-font-normal tw-mb-10"
-  }, [_vm._v("\n                            Putra dari Bpk Candra Utama, S.H. "), _c("br"), _vm._v("& Ibu Dra. Letfi Latifah\n                        ")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                            Putra dari Bpk Muhammad Surani Safei "), _c("br"), _vm._v("& Ibu Sujiyatun\n                        ")])]), _vm._v(" "), _c("div", {
     staticClass: "tw-text-center"
   }, [_c("div", {
     staticClass: "tw-mx-auto"
@@ -3369,7 +3369,7 @@ var staticRenderFns = [function () {
     staticClass: "tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl"
   }, [_vm._v("Khoirunnisa MJ, S.M")]), _vm._v(" "), _c("p", {
     staticClass: "tw-text-sm lg:tw-font-semibold tw-font-normal tw-mb-12 sm:tw-mb-20"
-  }, [_vm._v("\n                            Putri dari Bpk Adjat Sudradjat, S.Hut. "), _c("br"), _vm._v("& Ibu Iin Irnayati\n                        ")])])])]), _vm._v(" "), _c("hr", {
+  }, [_vm._v("\n                            Putri dari Bpk H Isman "), _c("br"), _vm._v("& Ibu Hj Cholifah\n                        ")])])])]), _vm._v(" "), _c("hr", {
     staticClass: "divider"
   })])])]);
 }];

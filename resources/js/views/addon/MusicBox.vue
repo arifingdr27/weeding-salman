@@ -61,8 +61,8 @@ export default {
                     this.isMute = false;
                     })
                     .catch((err) => {
-                    console.warn("Safari iOS menolak audio.play():", err);
-                    alert("Safari memblokir audio. Ketuk lagi untuk memulai musik.");
+                        console.warn("Safari iOS menolak audio.play():", err);
+                        alert("Safari memblokir audio. Ketuk lagi untuk memulai musik.");
                     });
                 }
             }

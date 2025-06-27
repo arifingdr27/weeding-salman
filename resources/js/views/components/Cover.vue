@@ -11,7 +11,7 @@
                         <h2 class="tw-text-4xl lg:tw-text-5xl tw-text-center tw-font-light uk-scrollspy-inview">Arifin & Khoirunnisa</h2>
                     </div>
                     <p class="tw-text-center tw-font-light tw-text-xs lg:tw-text-lg lg:tw-font-normal uk-scrollspy-inview"
-                        style="color: #bdaa8b; letter-spacing: 3px;">07.11.2021</p>
+                        style="color: #bdaa8b; letter-spacing: 3px;">05.07.2025</p>
                 </div>
             </div>
         </section>

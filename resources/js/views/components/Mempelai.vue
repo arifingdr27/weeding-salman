@@ -25,7 +25,7 @@
                             <h2 class="tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl">Nur Arifin, S.Kom</h2>
                             <!-- <a href="" class="">@Khoirunnisaagustian</a>  -->
                             <p class="tw-text-sm lg:tw-font-semibold tw-font-normal tw-mb-10">
-                                Putra dari Bpk Candra Utama, S.H. <br>& Ibu Dra. Letfi Latifah
+                                Putra dari Bpk Muhammad Surani Safei <br>& Ibu Sujiyatun
                             </p>
                         </div>
                         <div class="tw-text-center">
@@ -35,7 +35,7 @@
                             <h2 class="tw-py-3 m-name tw-text-1xl sm:tw-text-lg md:tw-text-1xl lg:tw-text-2xl">Khoirunnisa MJ, S.M</h2>
                             <!-- <a href="" class="">@zaArifin</a> -->
                             <p class="tw-text-sm lg:tw-font-semibold tw-font-normal tw-mb-12 sm:tw-mb-20">
-                                Putri dari Bpk Adjat Sudradjat, S.Hut. <br>& Ibu Iin Irnayati
+                                Putri dari Bpk H Isman <br>& Ibu Hj Cholifah
                             </p>
                         </div>
                     </div>
