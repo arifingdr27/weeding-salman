@@ -2245,7 +2245,7 @@ var render = function render() {
   }, [_vm._v("Transfer Bank")]), _vm._v(" "), _c("div", {
     staticClass: "uk-accordion-content"
   }, [_c("div", {
-    staticClass: "flex uk-flex"
+    staticClass: "flex md:uk-flex"
   }, [_c("img", {
     staticClass: "tw-mx-auto tw-h-auto",
     attrs: {

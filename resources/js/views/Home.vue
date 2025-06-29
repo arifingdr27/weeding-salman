@@ -93,7 +93,7 @@
                             <li class="uk-open">
                                 <a class="uk-accordion-title" href="#">Transfer Bank</a>
                                 <div class="uk-accordion-content">
-                                    <div class="flex uk-flex">
+                                    <div class="flex md:uk-flex">
                                         <img
                                         src="assets/images/gifts/logo-madiri.png"
                                         class="tw-mx-auto tw-h-auto"
