@@ -2211,7 +2211,49 @@ var render = function render() {
       "uk-toggle": "",
       "aria-expanded": "false"
     }
-  }, [_vm._v("Gifts")]), _vm._v(" "), _vm._m(0), _vm._v(" "), _c("FormGuestBook", {
+  }, [_vm._v("Gifts")]), _vm._v(" "), _c("div", {
+    staticClass: "uk-flex-top uk-modal",
+    attrs: {
+      id: "modal-center",
+      "uk-modal": ""
+    }
+  }, [_c("div", {
+    staticClass: "uk-modal-dialog uk-modal-body uk-margin-auto-vertical",
+    staticStyle: {
+      color: "#333"
+    }
+  }, [_c("button", {
+    staticClass: "uk-modal-close-default uk-icon uk-close",
+    attrs: {
+      type: "button",
+      "uk-close": ""
+    }
+  }), _vm._v(" "), _c("p", {
+    staticClass: "uk-text-center tw-mb-5"
+  }, [_vm._v("\n                        Scan untuk memberikan kebahagian kepada Pengantin.\n                    ")]), _vm._v(" "), _c("ul", {
+    staticClass: "uk-accordion",
+    attrs: {
+      "uk-accordion": ""
+    }
+  }, [_vm._m(0), _vm._v(" "), _c("li", {
+    staticClass: "uk-open"
+  }, [_c("a", {
+    staticClass: "uk-accordion-title",
+    attrs: {
+      href: "#"
+    }
+  }, [_vm._v("Transfer Bank")]), _vm._v(" "), _c("div", {
+    staticClass: "uk-accordion-content"
+  }, [_c("div", {
+    staticClass: "flex uk-flex"
+  }, [_c("img", {
+    staticClass: "tw-mx-auto tw-h-auto",
+    attrs: {
+      src: "assets/images/gifts/logo-madiri.png",
+      width: "400",
+      alt: "MANDIRI LOGO"
+    }
+  }), _vm._v(" "), _c("P", [_vm._v("\n                                        NUR ARIFIN\n                                        "), _c("br"), _vm._v("\n                                        Bank Mandiri\n                                        "), _c("br"), _vm._v("\n                                        1270011132253\n                                    ")])], 1)])])])])]), _vm._v(" "), _c("FormGuestBook", {
     on: {
       completed: _vm.addComment
     }
@@ -2266,31 +2308,7 @@ var render = function render() {
 var staticRenderFns = [function () {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "uk-flex-top uk-modal",
-    attrs: {
-      id: "modal-center",
-      "uk-modal": ""
-    }
-  }, [_c("div", {
-    staticClass: "uk-modal-dialog uk-modal-body uk-margin-auto-vertical",
-    staticStyle: {
-      color: "#333"
-    }
-  }, [_c("button", {
-    staticClass: "uk-modal-close-default uk-icon uk-close",
-    attrs: {
-      type: "button",
-      "uk-close": ""
-    }
-  }), _vm._v(" "), _c("p", {
-    staticClass: "uk-text-center tw-mb-5"
-  }, [_vm._v("\n                        Scan untuk memberikan kebahagian kepada Pengantin.\n                    ")]), _vm._v(" "), _c("ul", {
-    staticClass: "uk-accordion",
-    attrs: {
-      "uk-accordion": ""
-    }
-  }, [_c("li", {
+  return _c("li", {
     staticClass: "uk-open"
   }, [_c("a", {
     staticClass: "uk-accordion-title",
@@ -2306,23 +2324,7 @@ var staticRenderFns = [function () {
       width: "400",
       alt: "OVO QR CODE"
     }
-  })])]), _vm._v(" "), _c("li", {
-    staticClass: "uk-open"
-  }, [_c("a", {
-    staticClass: "uk-accordion-title",
-    attrs: {
-      href: "#"
-    }
-  }, [_vm._v("BCA")]), _vm._v(" "), _c("div", {
-    staticClass: "uk-accordion-content"
-  }, [_c("img", {
-    staticClass: "tw-mx-auto tw-h-auto",
-    attrs: {
-      src: "assets/images/gifts/bca.jpg",
-      width: "400",
-      alt: "BCA QR CODE"
-    }
-  })])])])])]);
+  })])]);
 }];
 render._withStripped = true;
 

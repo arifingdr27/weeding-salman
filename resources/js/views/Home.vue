@@ -91,14 +91,23 @@
                                 </div>
                             </li>
                             <li class="uk-open">
-                                <a class="uk-accordion-title" href="#">BCA</a>
+                                <a class="uk-accordion-title" href="#">Transfer Bank</a>
                                 <div class="uk-accordion-content">
-                                    <img
-                                        src="assets/images/gifts/bca.jpg"
+                                    <div class="flex uk-flex">
+                                        <img
+                                        src="assets/images/gifts/logo-madiri.png"
                                         class="tw-mx-auto tw-h-auto"
                                         width="400"
-                                        alt="BCA QR CODE"
+                                        alt="MANDIRI LOGO"
                                     />
+                                        <P>
+                                            NUR ARIFIN
+                                            <br>
+                                            Bank Mandiri
+                                            <br>
+                                            1270011132253
+                                        </P>
+                                    </div>
                                 </div>
                             </li>
                         </ul>
